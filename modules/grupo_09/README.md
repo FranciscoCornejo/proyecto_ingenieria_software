@@ -31,3 +31,8 @@ Si se ingresa una cantidad menor o igual a 0 (ej. Cantidad = 0), el sistema bloq
 Para ejecutar las pruebas unitarias creadas para este módulo, activa tu entorno virtual y corre el siguiente comando en la terminal:
 ```powershell
 pytest modules/grupo_09/tests/test_grupo_09.py
+
+## Intervención docente · 3 de diciembre de 2026
+Entrega original: 075dac454e893b0dd66cfc544184d0d54aff1cc3, PR #1.
+El grupo aportó calcular_cotizacion y sus pruebas unitarias. La intervención docente agregó formulario, conexión con Flask, conversión de entradas, presentación de resultados y errores, rechazo de valores no finitos y pruebas web. Distinguir este aporte del trabajo autónomo al evaluar.
+Uso: abrir /modulos/grupo_09/, ingresar cantidad entera positiva y precio no negativo. Ejemplo: 20 y 1000 devuelve total 18000.00. Sin persistencia. Ejecutar python -m pytest desde la raíz.
