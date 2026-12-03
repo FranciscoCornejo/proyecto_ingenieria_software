@@ -39,7 +39,7 @@ Una vez ejecutado el proyecto, ingresa al Portal de funcionalidades y selecciona
 La ruta asociada al módulo es:
 
 ```text
-/modulos/grupo_4/
+/modulos/grupo_04/
 ```
 
 ## 2. Entradas y validaciones
@@ -175,3 +175,7 @@ Estos casos permiten comprobar que el módulo realiza correctamente el cálculo,
 **Integrantes:** Jose Reyes, Jhan Cabrera, Juan Montoya y Ricardo Chirinos.
 
 **Repositorio:** https://github.com/FranciscoCornejo/proyecto_ingenieria_software
+
+## Intervención docente · 3 de diciembre de 2026
+Se agregó la validación de capacidad máxima 100 en el servidor, se ajustaron las pruebas aleatorias a ese límite y se incorporaron pruebas de función y ruta para 0, 100 y 101. Se corrigió la ruta documentada. La implementación funcional original del módulo corresponde al grupo; esta corrección puntual debe distinguirse al evaluar.
+

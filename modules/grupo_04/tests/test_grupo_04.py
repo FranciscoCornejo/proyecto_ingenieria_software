@@ -6,7 +6,7 @@ def test_grupo_04_page(client):
     assert client.get("/modulos/grupo_04/").status_code == 200
 
 def test_caso_valido_aleatorio():
-    capacidad = random.randint(1, 1000)
+    capacidad = random.randint(1, 100)
     ocupados = random.randint(0, capacidad)
     
     resultado = calcular_cupos_disponibles(capacidad, ocupados)
@@ -14,7 +14,7 @@ def test_caso_valido_aleatorio():
     assert resultado >= 0
 
 def test_caso_limite_aleatorio():
-    capacidad_y_ocupados = random.randint(1, 500)
+    capacidad_y_ocupados = random.randint(1, 100)
     resultado = calcular_cupos_disponibles(capacidad_y_ocupados, capacidad_y_ocupados)
     assert resultado == 0
 
