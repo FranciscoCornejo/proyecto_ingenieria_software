@@ -1,5 +1,4 @@
 """Implementar aquí la función pequeña acordada con el ayudante."""
-"""Implementar aquí la función pequeña acordada con el ayudante."""
 def conversion_ropa():
     genero = input("Ingrese el género (hombre / mujer): ").strip().lower()
     tipo_prenda = input("Ingrese la prenda que busca (poleras / pantalones): ").strip().lower()
