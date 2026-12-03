@@ -15,6 +15,9 @@ def calcular_cupos_disponibles(capacidad_total, cupos_ocupados):
     if capacidad_total < 0 or cupos_ocupados < 0:
         raise ValueError("Los valores no pueden ser números negativos.")
 
+    if capacidad_total > 100:
+        raise ValueError("La capacidad total debe estar entre 0 y 100.")
+
     if cupos_ocupados > capacidad_total:
         raise ValueError(
             "los cupos ocupados sobrepasan la capacidad de cupos disponibles"
