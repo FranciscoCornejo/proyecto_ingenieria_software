@@ -41,3 +41,35 @@ def test_tipos_invalidos():
 
     with pytest.raises(ValueError, match="La capacidad total y los cupos ocupados deben ser números enteros."):
         calcular_cupos_disponibles(100.5, 30)
+
+
+
+# PRUEBAS CORRESPONDIENTES AL CUADRO DEL HITO 4
+
+def test_hito4_caso_valido():
+    capacidad = 100
+    ocupados = 30
+
+    resultado = calcular_cupos_disponibles(capacidad, ocupados)
+
+    assert resultado == 70
+
+
+def test_hito4_caso_limite():
+    capacidad = 50
+    ocupados = 50
+
+    resultado = calcular_cupos_disponibles(capacidad, ocupados)
+
+    assert resultado == 0
+
+
+def test_hito4_caso_invalido():
+    capacidad = 20
+    ocupados = 40
+
+    with pytest.raises(
+        ValueError,
+        match="los cupos ocupados sobrepasan la capacidad de cupos disponibles"
+    ):
+        calcular_cupos_disponibles(capacidad, ocupados)
