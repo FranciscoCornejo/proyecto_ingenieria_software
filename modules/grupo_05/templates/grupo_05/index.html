@@ -1,4 +1,12 @@
 {% extends 'base.html' %}
-{% block content %}<h1>Grupo 05</h1>
-<p>Implementar aquí el formulario y el resultado de la funcionalidad acordada.</p>
+{% block content %}
+<h1>Grupo 05 · Conversión de tallas</h1>
+<p>Referencia orientativa de la tabla del grupo; las tallas pueden variar según la marca. Para poleras ingresa pecho; para pantalones, cintura y cadera.</p>
+<form method="get" action="{{ url_for('grupo_05.index') }}">
+<label>Género <select name="genero" required>{% for valor in ['hombre','mujer'] %}<option value="{{ valor }}" {% if datos.genero == valor %}selected{% endif %}>{{ valor }}</option>{% endfor %}</select></label>
+<label>Prenda <select name="prenda" required>{% for valor in ['poleras','pantalones'] %}<option value="{{ valor }}" {% if datos.prenda == valor %}selected{% endif %}>{{ valor }}</option>{% endfor %}</select></label>
+{% for campo in ['pecho','cintura','cadera'] %}<label>{{ campo|capitalize }} (cm) <input name="{{ campo }}" type="number" min="0.01" step="any" value="{{ datos[campo] }}"></label>{% endfor %}
+<button type="submit">Calcular talla</button></form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if resultado %}<p>Talla aproximada: <strong>{{ resultado }}</strong></p>{% endif %}
 {% endblock %}
