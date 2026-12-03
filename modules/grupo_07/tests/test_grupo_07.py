@@ -1,4 +1,5 @@
 import pytest
+from decimal import Decimal
 from modules.grupo_07.logic import calcular_presupuesto, formatear_pesos
 
 
@@ -41,6 +42,39 @@ def test_grupo_07_formato_pesos():
     assert formatear_pesos(60000) == "$60.000"
     assert formatear_pesos(-40000) == "-$40.000"
     assert formatear_pesos(0) == "$0"
+
+
+# --- Saldos con decimales ---
+def test_grupo_07_formato_decimales():
+    assert formatear_pesos(Decimal("0.40")) == "$0,40"
+    assert formatear_pesos(Decimal("-0.40")) == "-$0,40"
+    assert formatear_pesos(Decimal("1234.567")) == "$1.234,567"
+
+
+def test_grupo_07_ganancia_decimal():
+    resultado = calcular_presupuesto("100.40", "100")
+    assert resultado["saldo"] == Decimal("0.40")
+    assert resultado["situacion"].startswith("Ganancia")
+
+
+def test_grupo_07_perdida_decimal():
+    resultado = calcular_presupuesto("100", "100.40")
+    assert resultado["saldo"] == Decimal("-0.40")
+    assert resultado["situacion"].startswith("Pérdida")
+
+
+def test_grupo_07_pagina_ganancia_decimal(client):
+    response = client.get("/modulos/grupo_07/?ingresos=100.40&costos=100")
+    assert response.status_code == 200
+    assert "Saldo: $0,40".encode() in response.data
+    assert "Ganancia".encode() in response.data
+
+
+def test_grupo_07_pagina_perdida_decimal(client):
+    response = client.get("/modulos/grupo_07/?ingresos=100&costos=100.40")
+    assert response.status_code == 200
+    assert "Saldo: -$0,40".encode() in response.data
+    assert "Pérdida".encode() in response.data
 
 
 # --- Pruebas de la pantalla ---
