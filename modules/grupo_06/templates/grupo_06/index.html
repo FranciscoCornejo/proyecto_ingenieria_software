@@ -1,4 +1,19 @@
 {% extends 'base.html' %}
-{% block content %}<h1>Grupo 06</h1>
-<p>Implementar aquí el formulario y el resultado de la funcionalidad acordada.</p>
+{% block title %}Presupuesto de actividad · Grupo 06{% endblock %}
+{% block content %}<h1>Presupuesto de actividad</h1>
+<p>Ingresa los montos estimados de la actividad y calcula si los ingresos alcanzan para cubrir los costos.</p>
+<form method="get" action="{{ url_for('grupo_06.index') }}">
+<label for="ingresos">Ingresos estimados (entre 0 y 1.000.000.000; usa punto para decimales)</label>
+<input id="ingresos" name="ingresos" type="number" step="0.01" min="0" max="1000000000" value="{{ ingresos }}" required>
+<label for="costos">Costos estimados (entre 0 y 1.000.000.000; usa punto para decimales)</label>
+<input id="costos" name="costos" type="number" step="0.01" min="0" max="1000000000" value="{{ costos }}" required>
+<button>Calcular saldo</button></form>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if resultado %}<article aria-live="polite">
+<h2>Resultado</h2>
+<p>Ingresos: {{ resultado.ingresos }}</p>
+<p>Costos: {{ resultado.costos }}</p>
+<p class="result">Saldo: {{ resultado.saldo }} · Estado: {{ resultado.estado }}</p>
+<p>{{ resultado.mensaje }}</p>
+</article>{% endif %}
 {% endblock %}
