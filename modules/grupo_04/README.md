@@ -1,4 +1,4 @@
-#grupo_04  – Módulo de disponibilidad de cupos
+# grupo_04  – Módulo de disponibilidad de cupos
 
 **Grupo:** 04  
 **Módulo:** Disponibilidad de cupos  
