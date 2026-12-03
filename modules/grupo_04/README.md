@@ -1,129 +1,178 @@
-# Grupo 04 · Disponibilidad de cupos
+# PatitApp – Módulo de disponibilidad de cupos
 
-Módulo del proyecto integrador **Study** (Ingeniería de Software). Calcula cuántos cupos quedan disponibles para una actividad o servicio a partir de la capacidad total y los cupos ocupados.
+**Grupo:** 04  
+**Módulo:** Disponibilidad de cupos  
+**Proyecto:** PatitApp
 
-| | |
-|---|---|
-| **Repositorio** | https://github.com/FranciscoCornejo/proyecto_ingenieria_software.git |
-| **Rama** | `grupo_04` |
-| **Carpeta** | `modules/grupo_04` |
-| **Ruta local** | `http://127.0.0.1:5000/modulos/grupo_04/` |
+Este módulo permite conocer cuántos cupos quedan disponibles para un servicio, considerando su capacidad total y la cantidad de cupos que ya están ocupados. Su objetivo es evitar ofrecer más cupos de los existentes y determinar cuándo se debe cerrar la venta.
 
-## Integrantes y roles
+## 1. Cómo acceder al módulo
 
-| Integrante | Usuario de GitHub | Rol |
-|---|---|---|
-| Ricardo Chirinos | [RicardoACB](https://github.com/RicardoACB) | Responsabilidad técnica |
-| José Reyes | [YOSEPRK](https://github.com/YOSEPRK) | Coordinación |
-| Jhan Cabrera | [jhancabrera-lgtm](https://github.com/jhancabrera-lgtm) | Pruebas |
-| Juan Montoya | [juanmontoya-beep](https://github.com/juanmontoya-beep) | Desarrollo |
+### Clonar el repositorio
 
-Los roles se mantienen respecto del Hito 1.
-
-## Problema y usuario
-
-Permite saber en todo momento cuál es el máximo de cupos que se pueden vender, evitando la venta de cupos inexistentes. El software lo usa para decidir cuándo cerrar la venta.
-
-La lógica central es una resta, no requiere base de datos ni servicios externos, por lo que el alcance es realizable.
-
-## Funcionalidad
-
-1. El usuario ingresa en un formulario la **capacidad total** y los **cupos ocupados**.
-2. El sistema valida que ambos sean enteros no negativos y que los cupos ocupados no superen la capacidad total.
-3. Calcula `capacidad_total - cupos_ocupados` y muestra el resultado en pantalla.
-4. Si el resultado es `0`, indica que **no quedan cupos disponibles**.
-
-## Entradas y salidas
-
-### Entradas
-
-| Campo | Tipo | Unidad | Valores permitidos |
-|---|---|---|---|
-| `capacidad_total` | Entero sin signo | Cupos | 0 a 100 (ajustable según el contexto) |
-| `cupos_ocupados` | Entero sin signo | Cupos | 0 hasta `capacidad_total` |
-
-**Validaciones (ambos campos):**
-
-- **Obligatoriedad:** no puede ser nulo ni vacío.
-- **Formato:** solo caracteres numéricos (se rechazan letras, símbolos y espacios).
-- **Tipo:** debe ser un entero exacto.
-- **Regla de negocio:** no puede ser menor que 0.
-- **Límite:** `cupos_ocupados` no puede ser mayor que `capacidad_total`.
-
-No se aplica redondeo.
-
-### Salida
-
-| Campo | Tipo | Unidad | Valores | Cálculo |
-|---|---|---|---|---|
-| `cupos_disponibles` | Entero sin signo | Cupos | 0 hasta `capacidad_total` | `capacidad_total - cupos_ocupados` |
-
-## Qué muestra la pantalla
-
-- **Resultado:** la cantidad de cupos disponibles.
-- **Estado especial:** mensaje de "no hay cupos" cuando el resultado es 0.
-- **Errores:** mensaje de error ante datos inválidos.
-
-## Fuera de alcance
-
-- **Base de datos:** no se guardan consultas ni cálculos.
-- **Pagos:** no hay cobros ni transacciones.
-- **Reservas:** no se reservan ni apartan cupos en tiempo real.
-
-## Organización del módulo
-
-```
-modules/grupo_04/
-├── logic.py              # calcular_cupos_disponibles(capacidad_total, cupos_ocupados)
-├── routes.py             # Blueprint del grupo y función index (/modulos/grupo_04/)
-├── templates/grupo_04/   # Plantilla con formulario, resultado o mensaje de error
-└── tests/
-    └── test_grupo_04.py  # Pruebas con pytest
-```
-
-- `logic.py` valida los valores y calcula los cupos restantes.
-- `index` recibe los datos del formulario y llama a la función mediante importación local (`from .logic import calcular_cupos_disponibles`).
-- La plantilla propia muestra el formulario, el resultado o el error.
-
-## Casos de prueba
-
-| Caso | Entrada | Resultado esperado |
-|---|---|---|
-| Válido | `capacidad_total = 100`, `cupos_ocupados = 30` | `cupos_disponibles = 70` |
-| Límite | `capacidad_total = 50`, `cupos_ocupados = 50` | `cupos_disponibles = 0` |
-| Inválido | `capacidad_total = 20`, `cupos_ocupados = 40` | Error: "los cupos ocupados sobrepasan la capacidad de cupos disponibles" |
-
-Las pruebas también cubren valores negativos y tipos inválidos (texto, decimales).
-
-## Cómo ejecutar
+Desde una terminal, ejecuta los siguientes comandos para descargar el proyecto:
 
 ```bash
-# Ejecutar el proyecto
-flask run          # o el comando indicado en el README del proyecto base
-# Abrir http://127.0.0.1:5000/modulos/grupo_04/
-
-# Ejecutar las pruebas
-.\.venv\Scripts\python.exe -m pytest
+git clone https://github.com/FranciscoCornejo/proyecto_ingenieria_software
+cd proyecto_ingenieria_software
 ```
 
-## Estado del avance (Hito 2)
+### Ubicación del módulo
 
-- Proyecto clonado, rama `grupo_04` activa y sincronizada con `origin/grupo_04`.
-- Portal y pantalla inicial del módulo funcionando en local.
-- Pruebas de la base: 23 pruebas pasadas, sin fallas.
-- Commit de prueba en `logic.py` (`docs: Confirmacion de commit`).
+El módulo correspondiente al Grupo 04 se encuentra en la siguiente carpeta:
 
-## Próximas tareas
+```text
+modules/grupo_04/
+```
 
-| Tarea | Responsable / respaldo | Resultado verificable |
-|---|---|---|
-| Desarrollar la lógica para obtener los cupos disponibles | Juan / José | Commits remotos en `grupo_04` |
-| Probar con pytest que la lógica funcione correctamente | Ricardo / Juan | Capturas del estado de las pruebas e informe de fallas o mejoras |
-| Crear Excel de horarios de trabajo y revisar el trabajo de los demás | José / Ricardo | Excel de horarios e informes de avance |
+Para acceder directamente a ella, ejecuta:
 
-## Condiciones de integración
+```bash
+cd modules/grupo_04
+```
 
-- Solo se modifica `modules/grupo_04/`.
-- Se conservan el Blueprint del grupo, la función `index` y las plantillas bajo `templates/grupo_04/`.
-- Se usan importaciones locales y variables locales por petición.
-- No se cambia el núcleo, las dependencias ni archivos de otros grupos.
+La función principal del módulo se encuentra en el archivo `logic.py` y se llama `calcular_cupos_disponibles`.
+
+### Acceso desde la aplicación
+
+Una vez ejecutado el proyecto, ingresa al Portal de funcionalidades y selecciona el módulo del Grupo 04 mediante la opción **Abrir módulo**.
+
+La ruta asociada al módulo es:
+
+```text
+/modulos/grupo_4/
+```
+
+## 2. Entradas y validaciones
+
+El módulo recibe dos datos necesarios para calcular la disponibilidad de cupos:
+
+| Entrada | Descripción | Tipo | Valores permitidos |
+|---|---|---|---|
+| `capacidad_total` | Cantidad máxima de cupos del servicio. | Entero sin signo (`uint`). | Números enteros entre 0 y 100. |
+| `cupos_ocupados` | Cantidad de cupos que ya están ocupados. | Entero sin signo (`uint`). | Números enteros desde 0 hasta la capacidad total. |
+
+### Validaciones
+
+Antes de realizar el cálculo, el módulo comprueba que:
+
+- Ambos campos sean obligatorios y no estén vacíos.
+- Los datos ingresados contengan únicamente números.
+- Los valores correspondan a números enteros.
+- Ninguna entrada sea menor que 0.
+- La cantidad de cupos ocupados no supere la capacidad total.
+- La capacidad total se encuentre entre 0 y 100, según los límites establecidos.
+
+Si alguna condición no se cumple, el sistema muestra un mensaje de error indicando el problema.
+
+### Resultado
+
+El módulo entrega una salida llamada `cupos_disponibles`, que corresponde a la cantidad de cupos que todavía pueden ocuparse.
+
+El resultado se obtiene mediante la siguiente operación:
+
+```text
+cupos_disponibles = capacidad_total - cupos_ocupados
+```
+
+Si el resultado es 0, el sistema informa que no quedan cupos disponibles.
+
+## 3. Ejemplo de uso
+
+Para comprender mejor el funcionamiento del módulo, podemos utilizar como ejemplo la venta de entradas para una función de cine.
+
+Supongamos que una sala tiene una capacidad máxima de 100 personas y que ya se han vendido 30 entradas. Para conocer cuántas entradas todavía se pueden vender, ingresamos los siguientes valores:
+
+- `capacidad_total`: **100**
+- `cupos_ocupados`: **30**
+
+El sistema valida los datos y realiza la siguiente operación:
+
+```text
+cupos_disponibles = 100 - 30
+cupos_disponibles = 70
+```
+
+**Resultado obtenido:**
+
+```text
+Cupos disponibles: 70
+```
+
+Esto significa que la sala tiene espacio para 70 personas más. Por lo tanto, se pueden seguir vendiendo entradas hasta alcanzar la capacidad máxima de 100 personas.
+
+Si posteriormente se venden las 70 entradas restantes, el resultado será 0 y el sistema indicará que ya no quedan cupos disponibles.
+
+Este mismo funcionamiento puede aplicarse a otros servicios, como reservas de alojamientos, actividades recreativas o atención de clientes.
+
+## 4. Cómo ejecutar el proyecto
+
+Los siguientes pasos deben realizarse desde la carpeta raíz del repositorio, utilizando PowerShell.
+
+**1. Crear el entorno virtual:**
+
+```powershell
+python -m venv .venv
+```
+
+**2. Activar el entorno virtual:**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**3. Instalar las dependencias necesarias:**
+
+```powershell
+python -m pip install -r .\requirements.txt -r .\requirements-dev.txt
+```
+
+**4. Ejecutar la aplicación:**
+
+```powershell
+python .\run.py
+```
+
+Si la ejecución es correcta, Flask iniciará la aplicación y mostrará un mensaje indicando que está sirviendo el proyecto.
+
+## 5. Cómo ejecutar las pruebas del Grupo 04
+
+Para comprobar el funcionamiento del módulo, primero asegúrate de tener el entorno virtual activado.
+
+Desde la carpeta raíz del repositorio, ingresa al directorio de pruebas:
+
+```powershell
+cd .\modules\grupo_04\tests\
+```
+
+Luego, ejecuta las pruebas utilizando Pytest:
+
+```powershell
+python -m pytest .\test_grupo_04.py
+```
+
+**Resultado esperado según las pruebas realizadas:**
+
+```text
+6 passed in 0.18s
+```
+
+Este resultado indica que las seis pruebas del módulo se ejecutaron correctamente.
+
+## 6. Casos de comprobación del módulo
+
+Se consideran tres casos principales para verificar el funcionamiento de la solución:
+
+| Caso | `capacidad_total` | `cupos_ocupados` | Resultado esperado |
+|---|---:|---:|---|
+| Válido | 100 | 30 | 70 cupos disponibles. |
+| Límite | 50 | 50 | 0 cupos disponibles y aviso de que no quedan cupos. |
+| Inválido | 20 | 40 | Mensaje de error indicando que los cupos ocupados superan la capacidad total. |
+
+Estos casos permiten comprobar que el módulo realiza correctamente el cálculo, reconoce cuando se alcanza el límite de capacidad y evita aceptar datos que incumplan las reglas establecidas.
+
+---
+
+**Integrantes:** Jose Reyes, Jhan Cabrera, Juan Montoya y Ricardo Chirinos.
+
+**Repositorio:** https://github.com/FranciscoCornejo/proyecto_ingenieria_software
