@@ -1,4 +1,14 @@
 {% extends 'base.html' %}
-{% block content %}<h1>Grupo 09</h1>
-<p>Implementar aquí el formulario y el resultado de la funcionalidad acordada.</p>
+{% block content %}
+<h1>Grupo 09 · Cotización con descuento</h1>
+<p>Descuento por cantidad: 1 a 9, 0%; 10 a 49, 10%; 50 a 99, 15%; desde 100, 20%.</p>
+<form method="get" action="{{ url_for('grupo_09.index') }}">
+<label>Cantidad <input name="cantidad" type="number" min="1" step="1" required value="{{ cantidad }}"></label>
+<label>Precio unitario <input name="precio_unitario" type="number" min="0" step="any" required value="{{ precio }}"></label>
+<button type="submit">Calcular cotización</button></form>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if resultado is not none %}<dl>
+<dt>Subtotal</dt><dd>{{ '%.2f'|format(resultado.subtotal) }}</dd>
+<dt>Descuento ({{ resultado.porcentaje_descuento }}%)</dt><dd>{{ '%.2f'|format(resultado.monto_descuento) }}</dd>
+<dt>Total a pagar</dt><dd>{{ '%.2f'|format(resultado.total_a_pagar) }}</dd></dl>{% endif %}
 {% endblock %}
