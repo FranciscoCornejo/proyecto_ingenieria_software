@@ -1,8 +1,7 @@
-# PatitApp – Módulo de disponibilidad de cupos
+#grupo_04  – Módulo de disponibilidad de cupos
 
 **Grupo:** 04  
 **Módulo:** Disponibilidad de cupos  
-**Proyecto:** PatitApp
 
 Este módulo permite conocer cuántos cupos quedan disponibles para un servicio, considerando su capacidad total y la cantidad de cupos que ya están ocupados. Su objetivo es evitar ofrecer más cupos de los existentes y determinar cuándo se debe cerrar la venta.
 
