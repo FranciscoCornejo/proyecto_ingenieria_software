@@ -1,133 +1,42 @@
 {
-  "siguiente_id": 14,
+  "siguiente_id": 5,
   "productos": [
     {
-      "id": 8,
-      "nombre": "Gas",
-      "categoria": "Otros",
-      "descripcion": "Balón de Gas 11 KG",
-      "precio": 19700.0,
-      "stock": 1,
-      "stock_minimo": 0
+      "id": 1,
+      "nombre": "Alfajor blanco",
+      "categoria": "Alimentos",
+      "descripcion": "Alfajor banado en chocolate blanco",
+      "precio": 620.0,
+      "stock": 14,
+      "stock_minimo": 3
     },
     {
-      "id": 9,
-      "nombre": "Shampoo",
-      "categoria": "Higiene",
-      "descripcion": "Shampoo Head&Shoulders",
-      "precio": 5800.0,
-      "stock": 4,
-      "stock_minimo": 1
-    },
-    {
-      "id": 10,
-      "nombre": "Jabón",
-      "categoria": "Higiene",
-      "descripcion": "Pack de 3 Jabones en barra",
-      "precio": 2700.0,
-      "stock": 0,
-      "stock_minimo": 1
-    },
-    {
-      "id": 11,
-      "nombre": "Acondicionador",
-      "categoria": "Higiene",
-      "descripcion": "Acondicionador Pantene",
-      "precio": 6400.0,
-      "stock": 1,
-      "stock_minimo": 1
-    },
-    {
-      "id": 12,
-      "nombre": "Pasta Dental",
-      "categoria": "Higiene",
-      "descripcion": "Tubo Colgate",
-      "precio": 2000.0,
-      "stock": 3,
+      "id": 2,
+      "nombre": "Not milk",
+      "categoria": "Alimentos",
+      "descripcion": "A base de almendra sabor original",
+      "precio": 2590.0,
+      "stock": 2,
       "stock_minimo": 2
     },
     {
-      "id": 13,
-      "nombre": "Comida Gatos",
-      "categoria": "Otros",
-      "descripcion": "Saco 11 kilos Nomadé",
-      "precio": 27600.0,
-      "stock": 1,
+      "id": 3,
+      "nombre": "Trapero desechable",
+      "categoria": "Aseo",
+      "descripcion": "Pack 5 traperos desechables",
+      "precio": 2999.0,
+      "stock": 3,
       "stock_minimo": 1
+    },
+    {
+      "id": 4,
+      "nombre": "Noble papel",
+      "categoria": "Higiene",
+      "descripcion": "Doble hoja Pack de 4",
+      "precio": 990.0,
+      "stock": 4,
+      "stock_minimo": 2
     }
   ],
-  "historial": [
-    {
-      "fecha": "26/11/2026 00:23",
-      "tipo": "Salida",
-      "producto": "Jabón",
-      "categoria": "Higiene",
-      "cantidad": 1,
-      "costo": 0.0
-    },
-    {
-      "fecha": "26/11/2026 00:23",
-      "tipo": "Salida",
-      "producto": "Jabón",
-      "categoria": "Higiene",
-      "cantidad": 1,
-      "costo": 0.0
-    },
-    {
-      "fecha": "26/11/2026 00:23",
-      "tipo": "Salida",
-      "producto": "Acondicionador",
-      "categoria": "Higiene",
-      "cantidad": 1,
-      "costo": 0.0
-    },
-    {
-      "fecha": "26/11/2026 00:21",
-      "tipo": "Salida",
-      "producto": "Gas",
-      "categoria": "Otros",
-      "cantidad": 1,
-      "costo": 0.0
-    },
-    {
-      "fecha": "26/11/2026 00:21",
-      "tipo": "Salida",
-      "producto": "Comida Gatos",
-      "categoria": "Otros",
-      "cantidad": 1,
-      "costo": 0.0
-    },
-    {
-      "fecha": "26/11/2026 00:21",
-      "tipo": "Salida",
-      "producto": "Comida Gatos",
-      "categoria": "Otros",
-      "cantidad": 1,
-      "costo": 0.0
-    },
-    {
-      "fecha": "28/10/2026 00:20",
-      "tipo": "Entrada",
-      "producto": "Gas",
-      "categoria": "Otros",
-      "cantidad": 1,
-      "costo": 19700.0
-    },
-    {
-      "fecha": "26/10/2026 00:20",
-      "tipo": "Entrada",
-      "producto": "Comida Gatos",
-      "categoria": "Otros",
-      "cantidad": 1,
-      "costo": 27600.0
-    },
-    {
-      "fecha": "16/11/2026 00:20",
-      "tipo": "Entrada",
-      "producto": "Shampoo",
-      "categoria": "Higiene",
-      "cantidad": 1,
-      "costo": 5800.0
-    }
-  ]
+  "historial": []
 }
