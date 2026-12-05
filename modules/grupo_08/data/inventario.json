@@ -1,0 +1,42 @@
+{
+  "siguiente_id": 5,
+  "productos": [
+    {
+      "id": 1,
+      "nombre": "Alfajor blanco",
+      "categoria": "Alimentos",
+      "descripcion": "Alfajor banado en chocolate blanco",
+      "precio": 620.0,
+      "stock": 14,
+      "stock_minimo": 3
+    },
+    {
+      "id": 2,
+      "nombre": "Not milk",
+      "categoria": "Alimentos",
+      "descripcion": "A base de almendra sabor original",
+      "precio": 2590.0,
+      "stock": 2,
+      "stock_minimo": 2
+    },
+    {
+      "id": 3,
+      "nombre": "Trapero desechable",
+      "categoria": "Aseo",
+      "descripcion": "Pack 5 traperos desechables",
+      "precio": 2999.0,
+      "stock": 3,
+      "stock_minimo": 1
+    },
+    {
+      "id": 4,
+      "nombre": "Noble papel",
+      "categoria": "Higiene",
+      "descripcion": "Doble hoja Pack de 4",
+      "precio": 990.0,
+      "stock": 4,
+      "stock_minimo": 2
+    }
+  ],
+  "historial": []
+}
